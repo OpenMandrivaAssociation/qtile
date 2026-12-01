@@ -22,7 +22,7 @@ BuildRequires: python-pip
 #BuildRequires:  x11-server-xvfb
 #BuildRequires:  x11-server-xephyr
 BuildRequires:  librsvg
-BuildRequires: pkgconfig(wlroots-0.19)
+BuildRequires: pkgconfig(wlroots-0.20)
 # https://github.com/qtile/qtile/issues/4830
 BuildRequires: python-isort
 
@@ -97,8 +97,6 @@ Requires: python-libqtile = %{version}-%{release}
 
 %prep
 %autosetup -p1
-# Cooker has wlroots 0.19. This release looks for 0.20.
-sed -i 's|wlroots-0\.20|wlroots-0.19|g' libqtile/backend/wayland/cffi/build.py
 
 %build
 export SETUPTOOLS_SCM_PRETEND_VERSION=%{version}
