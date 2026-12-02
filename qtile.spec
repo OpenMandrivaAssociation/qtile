@@ -1,12 +1,12 @@
 %undefine _debugsource_packages
 Name: qtile
 Version: 0.37.1
-Release: 1
+Release: 2
 Summary: A pure-Python tiling window manager
 Group: Graphical desktop/Other
 Source0: https://github.com/qtile/qtile/archive/v%{version}/qtile-%{version}.tar.gz
 License: MIT AND GPL-3.0-or-later
-Url: http://qtile.org
+Url: https://qtile.org/
 
 BuildRequires: python
 BuildRequires: pkgconfig(python3)
