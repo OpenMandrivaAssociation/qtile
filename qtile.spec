@@ -17,6 +17,8 @@ BuildRequires: python-pywlroots
 BuildRequires: python-xkbcommon
 BuildRequires: python-cffi
 BuildRequires: python-pip
+# Version is dynamic. Without setuptools-scm the wheel is stamped 0.0.0.
+BuildRequires: python%{pyver}dist(setuptools-scm)
 
 # Test dependencies
 #BuildRequires:  x11-server-xvfb
@@ -127,8 +129,10 @@ desktop-file-install \
 %{_datadir}/xsessions/qtile.desktop
 
 %files -n python-libqtile
-%{python_sitelib}/libqtile/
-%{python_sitelib}/qtile-*.*.*.dist-info
+# builder.py forces has_ext_modules, so the whole tree installs into platlib.
+%{python_sitearch}/libqtile/
+%exclude %{python_sitearch}/libqtile/backend/wayland/_ffi.cpython-*-*-linux-gnu.so
+%{python_sitearch}/qtile-*.*.*.dist-info
 
 %files wayland
 %{_datadir}/wayland-sessions/qtile-wayland.desktop
